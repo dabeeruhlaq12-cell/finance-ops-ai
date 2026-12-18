@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finance-ops-ai"
+version = "0.1.0"
+description = "Accounts payable and procurement automation for Indian businesses: GST validation, three-way matching, duplicate detection, approvals and human-authorised payments."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dabeer Ul Haq" }]
+requires-python = ">=3.10"
+dependencies = []  # the core uses the standard library only
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.80"]
+dev = ["pytest==9.1.1", "ruff==0.16.9"]
+
+[project.scripts]
+finops = "finops.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
