@@ -1,0 +1,456 @@
+[
+{
+  "meta": {
+    "label": "Known layouts",
+    "extractor": "rules",
+    "invoices": 1000,
+    "generated_for": "2026-12-15",
+    "run_at": "2026-12-18T20:30:53+00:00",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "scenarios": {
+      "clean": 589,
+      "short_receipt": 46,
+      "missing_grn": 41,
+      "price_variance": 38,
+      "duplicate_fuzzy": 36,
+      "wrong_tax_head": 36,
+      "duplicate_exact": 35,
+      "arithmetic_error": 31,
+      "bad_gstin": 29,
+      "item_not_on_po": 26,
+      "invalid_rate": 23,
+      "wrong_buyer_gstin": 21,
+      "missing_po": 20,
+      "bad_invoice_no": 15,
+      "future_date": 14
+    }
+  },
+  "timing_ms": {
+    "mean": 1.355,
+    "p50": 1.276,
+    "p95": 2.505,
+    "max": 5.807,
+    "throughput_per_sec": 737.8
+  },
+  "extraction": {
+    "field_accuracy_pct": 99.82,
+    "documents_fully_correct_pct": 99.1,
+    "documents_header_correct_pct": 99.4,
+    "per_field_pct": {
+      "buyer_gstin": 100.0,
+      "cgst": 99.9,
+      "grand_total": 100.0,
+      "igst": 99.9,
+      "invoice_date": 100.0,
+      "invoice_number": 99.8,
+      "irn": 99.8,
+      "line_count": 99.8,
+      "lines.description": 99.7,
+      "lines.gst_rate": 99.8,
+      "lines.hsn_sac": 99.7,
+      "lines.item_code": 99.65,
+      "lines.qty": 99.7,
+      "lines.taxable_value": 99.7,
+      "lines.unit_price": 99.7,
+      "place_of_supply": 100.0,
+      "po_number": 100.0,
+      "sgst": 100.0,
+      "supplier_gstin": 100.0,
+      "taxable_total": 100.0
+    },
+    "scanned_docs": 214
+  },
+  "routing": {
+    "exception_rate_pct": 41.5,
+    "straight_through_pct": 58.5,
+    "needs_review_pct": 4.0,
+    "on_hold_pct": 37.5,
+    "vendor_drafts": 415,
+    "postings_balanced": true
+  },
+  "detection": {
+    "defective_docs": 411,
+    "defects_caught_pct": 100.0,
+    "defective_passed_straight_through": 0,
+    "clean_docs": 589,
+    "clean_docs_flagged_pct": 0.68,
+    "straight_through_with_wrong_key_field": 0,
+    "recall_by_scenario_pct": {
+      "arithmetic_error": 100.0,
+      "bad_gstin": 100.0,
+      "bad_invoice_no": 100.0,
+      "duplicate_exact": 100.0,
+      "duplicate_fuzzy": 100.0,
+      "future_date": 100.0,
+      "invalid_rate": 100.0,
+      "item_not_on_po": 100.0,
+      "missing_grn": 100.0,
+      "missing_po": 100.0,
+      "price_variance": 100.0,
+      "short_receipt": 100.0,
+      "wrong_buyer_gstin": 100.0,
+      "wrong_tax_head": 100.0
+    }
+  },
+  "per_type": {
+    "extraction_incomplete": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 0,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "gstin_invalid": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "gstin_vendor_mismatch": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "buyer_gstin_mismatch": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "tax_head_wrong": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "gst_rate_invalid": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "arithmetic_mismatch": {
+      "tp": 31,
+      "fp": 3,
+      "fn": 0,
+      "precision_pct": 91.18,
+      "recall_pct": 100.0
+    },
+    "invoice_number_invalid": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "invoice_date_invalid": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "po_not_found": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "vendor_unknown": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "grn_missing": {
+      "tp": 41,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "qty_exceeds_receipt": {
+      "tp": 117,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "price_variance": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "item_not_on_po": {
+      "tp": 26,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "duplicate_exact": {
+      "tp": 35,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    "duplicate_suspected": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0
+    }
+  },
+  "cost_inr": {
+    "per_invoice_total": 20.61,
+    "per_invoice_compute": 0.0,
+    "per_invoice_llm": 0.0,
+    "per_invoice_human": 20.61,
+    "human_minutes_per_invoice": 3.53,
+    "manual_baseline_per_invoice": 46.67
+  },
+  "assumptions": {
+    "ap_clerk_inr_per_hour": 350.0,
+    "approve_clean_minutes": 0.5,
+    "review_minutes": 6.0,
+    "hold_minutes": 8.0,
+    "manual_entry_minutes": 8.0,
+    "compute_inr_per_hour": 8.0,
+    "usd_inr": 88.0
+  },
+  "llm": {}
+},
+{
+  "meta": {
+    "label": "Unseen layout",
+    "extractor": "rules",
+    "invoices": 300,
+    "generated_for": "2026-12-15",
+    "run_at": "2026-12-18T20:30:53+00:00",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "scenarios": {
+      "clean": 159,
+      "duplicate_exact": 17,
+      "short_receipt": 16,
+      "duplicate_fuzzy": 15,
+      "missing_grn": 12,
+      "price_variance": 12,
+      "wrong_tax_head": 11,
+      "item_not_on_po": 10,
+      "bad_gstin": 9,
+      "wrong_buyer_gstin": 8,
+      "missing_po": 8,
+      "arithmetic_error": 6,
+      "bad_invoice_no": 6,
+      "future_date": 6,
+      "invalid_rate": 5
+    }
+  },
+  "timing_ms": {
+    "mean": 0.118,
+    "p50": 0.114,
+    "p95": 0.163,
+    "max": 1.051,
+    "throughput_per_sec": 8468.8
+  },
+  "extraction": {
+    "field_accuracy_pct": 7.77,
+    "documents_fully_correct_pct": 0.0,
+    "documents_header_correct_pct": 0.0,
+    "per_field_pct": {
+      "buyer_gstin": 0.0,
+      "cgst": 53.0,
+      "grand_total": 0.0,
+      "igst": 47.0,
+      "invoice_date": 0.0,
+      "invoice_number": 0.0,
+      "irn": 60.33,
+      "line_count": 0.0,
+      "lines.description": 0.0,
+      "lines.gst_rate": 0.0,
+      "lines.hsn_sac": 0.0,
+      "lines.item_code": 0.0,
+      "lines.qty": 0.0,
+      "lines.taxable_value": 0.0,
+      "lines.unit_price": 0.0,
+      "place_of_supply": 0.0,
+      "po_number": 0.0,
+      "sgst": 53.0,
+      "supplier_gstin": 0.0,
+      "taxable_total": 0.0
+    },
+    "scanned_docs": 60
+  },
+  "routing": {
+    "exception_rate_pct": 100.0,
+    "straight_through_pct": 0.0,
+    "needs_review_pct": 0.0,
+    "on_hold_pct": 100.0,
+    "vendor_drafts": 0,
+    "postings_balanced": true
+  },
+  "detection": {
+    "defective_docs": 141,
+    "defects_caught_pct": 0.0,
+    "defective_passed_straight_through": 0,
+    "clean_docs": 159,
+    "clean_docs_flagged_pct": 100.0,
+    "straight_through_with_wrong_key_field": 0,
+    "recall_by_scenario_pct": {
+      "arithmetic_error": 0.0,
+      "bad_gstin": 0.0,
+      "bad_invoice_no": 0.0,
+      "duplicate_exact": 0.0,
+      "duplicate_fuzzy": 0.0,
+      "future_date": 0.0,
+      "invalid_rate": 0.0,
+      "item_not_on_po": 0.0,
+      "missing_grn": 0.0,
+      "missing_po": 0.0,
+      "price_variance": 0.0,
+      "short_receipt": 0.0,
+      "wrong_buyer_gstin": 0.0,
+      "wrong_tax_head": 0.0
+    }
+  },
+  "per_type": {
+    "extraction_incomplete": {
+      "tp": 0,
+      "fp": 300,
+      "fn": 0,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "gstin_invalid": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 9,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "buyer_gstin_mismatch": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "tax_head_wrong": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 11,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "gst_rate_invalid": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "arithmetic_mismatch": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "invoice_number_invalid": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "invoice_date_invalid": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "po_not_found": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "grn_missing": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 12,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "qty_exceeds_receipt": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 16,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "price_variance": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 12,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "item_not_on_po": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "duplicate_exact": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 17,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    },
+    "duplicate_suspected": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 15,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0
+    }
+  },
+  "cost_inr": {
+    "per_invoice_total": 46.67,
+    "per_invoice_compute": 0.0,
+    "per_invoice_llm": 0.0,
+    "per_invoice_human": 46.67,
+    "human_minutes_per_invoice": 8.0,
+    "manual_baseline_per_invoice": 46.67
+  },
+  "assumptions": {
+    "ap_clerk_inr_per_hour": 350.0,
+    "approve_clean_minutes": 0.5,
+    "review_minutes": 6.0,
+    "hold_minutes": 8.0,
+    "manual_entry_minutes": 8.0,
+    "compute_inr_per_hour": 8.0,
+    "usd_inr": 88.0
+  },
+  "llm": {}
+}
+]
